@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymTrack — Gestión de Rutinas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- SPLASH / LOGIN -->
+  <div id="splash" class="splash">
+    <div class="splash-bg"></div>
+    <div class="splash-content">
+      <div class="logo-mark">GT</div>
+      <h1 class="brand">GymTrack</h1>
+      <p class="tagline">Tu entrenamiento, bajo control.</p>
+      <button class="btn-cta" onclick="App.showSection('registro')">Comenzar →</button>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-sm">GT</span>
+        <span class="brand-text">GymTrack</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" id="nav-registro" onclick="App.showSection('registro')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Perfil</span>
+        </button>
+        <button class="nav-item" id="nav-rutinas" onclick="App.showSection('rutinas')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Rutinas</span>
+        </button>
+        <button class="nav-item" id="nav-historial" onclick="App.showSection('historial')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+          <span>Historial</span>
+        </button>
+        <button class="nav-item" id="nav-estadisticas" onclick="App.showSection('estadisticas')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Estadísticas</span>
+        </button>
+      </nav>
+      <div class="sidebar-user" id="sidebar-user" style="display:none;">
+        <div class="user-avatar-sm" id="sidebar-avatar">--</div>
+        <div class="user-info-sm">
+          <div id="sidebar-name">Usuario</div>
+          <div id="sidebar-goal">Sin objetivo</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <div id="alert-global" class="alert-global"></div>
+
+      <!-- ============ PERFIL / REGISTRO ============ -->
+      <section id="section-registro" class="section active">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Perfil de Usuario</h2>
+            <p class="page-sub">Registra tus datos personales y objetivo</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <!-- FORM -->
+          <div class="form-card">
+            <h3 class="form-section-title">Datos Personales</h3>
+            <div class="form-row">
+              <div class="field">
+                <label>Nombre completo *</label>
+                <input type="text" id="reg-nombre" placeholder="Ej. Carlos Martínez" />
+              </div>
+              <div class="field">
+                <label>Edad *</label>
+                <input type="number" id="reg-edad" placeholder="25" min="10" max="100" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label>Peso (kg) *</label>
+                <input type="number" id="reg-peso" placeholder="70.5" min="30" max="300" step="0.1" />
+              </div>
+              <div class="field">
+                <label>Estatura (cm) *</label>
+                <input type="number" id="reg-estatura" placeholder="170" min="100" max="250" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Objetivo de entrenamiento *</label>
+              <select id="reg-objetivo">
+                <option value="">Seleccionar objetivo...</option>
+                <option value="Pérdida de peso">Pérdida de peso</option>
+                <option value="Ganancia muscular">Ganancia muscular (hipertrofia)</option>
+                <option value="Resistencia cardiovascular">Resistencia cardiovascular</option>
+                <option value="Fuerza máxima">Fuerza máxima</option>
+                <option value="Tonificación y definición">Tonificación y definición</option>
+                <option value="Flexibilidad y movilidad">Flexibilidad y movilidad</option>
+                <option value="Salud general">Salud y bienestar general</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Notas (lesiones, restricciones, etc.)</label>
+              <textarea id="reg-notas" rows="3" placeholder="Ej. Lesión en rodilla, evitar sentadillas profundas..."></textarea>
+            </div>
+            <button class="btn-primary" onclick="App.guardarPerfil()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Guardar Perfil
+            </button>
+          </div>
+
+          <!-- TARJETA PERFIL -->
+          <div id="perfil-card" class="profile-card hidden">
+            <div class="profile-avatar" id="pc-avatar">MR</div>
+            <div class="profile-name" id="pc-nombre">María Rodríguez</div>
+            <div class="profile-goal-badge" id="pc-objetivo">Ganancia muscular</div>
+            <div class="profile-stats">
+              <div class="pstat">
+                <div class="pstat-val" id="pc-edad">--</div>
+                <div class="pstat-lbl">años</div>
+              </div>
+              <div class="pstat">
+                <div class="pstat-val" id="pc-peso">--</div>
+                <div class="pstat-lbl">kg</div>
+              </div>
+              <div class="pstat">
+                <div class="pstat-val" id="pc-estatura">--</div>
+                <div class="pstat-lbl">cm</div>
+              </div>
+              <div class="pstat">
+                <div class="pstat-val" id="pc-imc">--</div>
+                <div class="pstat-lbl">IMC</div>
+              </div>
+            </div>
+            <div class="imc-section">
+              <div class="imc-labels">
+                <span>Bajo peso</span><span>Normal</span><span>Sobrepeso</span>
+              </div>
+              <div class="imc-track">
+                <div class="imc-fill" id="pc-imc-fill"></div>
+                <div class="imc-marker" id="pc-imc-marker"></div>
+              </div>
+              <div class="imc-cat" id="pc-imc-cat"></div>
+            </div>
+            <div id="pc-notas-wrap" class="profile-notas hidden">
+              <div class="notas-label">📋 Notas</div>
+              <div id="pc-notas"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RUTINAS ============ -->
+      <section id="section-rutinas" class="section">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Mis Rutinas</h2>
+            <p class="page-sub">Crea y administra tus rutinas de ejercicio</p>
+          </div>
+          <button class="btn-primary" onclick="App.abrirModalRutina()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nueva Rutina
+          </button>
+        </div>
+        <div id="rutinas-grid" class="rutinas-grid"></div>
+      </section>
+
+      <!-- ============ HISTORIAL ============ -->
+      <section id="section-historial" class="section">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Historial</h2>
+            <p class="page-sub">Registro de tus sesiones de entrenamiento</p>
+          </div>
+        </div>
+        <div id="historial-lista" class="historial-lista"></div>
+      </section>
+
+      <!-- ============ ESTADÍSTICAS ============ -->
+      <section id="section-estadisticas" class="section">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Estadísticas</h2>
+            <p class="page-sub">Resumen de tu actividad física</p>
+          </div>
+        </div>
+        <div id="stats-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL RUTINA -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="App.cerrarModal(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Nueva Rutina</h3>
+        <button class="modal-close" onclick="App.cerrarModalBtn()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="field">
+            <label>Nombre de la rutina *</label>
+            <input type="text" id="rutina-nombre" placeholder="Ej. Rutina de Piernas" />
+          </div>
+          <div class="field">
+            <label>Descripción</label>
+            <input type="text" id="rutina-desc" placeholder="Ej. Cuádriceps y glúteos" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Días de entrenamiento</label>
+          <div class="day-chips" id="day-chips">
+            <button class="chip" data-dia="Lunes" onclick="App.toggleDia(this)">Lun</button>
+            <button class="chip" data-dia="Martes" onclick="App.toggleDia(this)">Mar</button>
+            <button class="chip" data-dia="Miércoles" onclick="App.toggleDia(this)">Mié</button>
+            <button class="chip" data-dia="Jueves" onclick="App.toggleDia(this)">Jue</button>
+            <button class="chip" data-dia="Viernes" onclick="App.toggleDia(this)">Vie</button>
+            <button class="chip" data-dia="Sábado" onclick="App.toggleDia(this)">Sáb</button>
+            <button class="chip" data-dia="Domingo" onclick="App.toggleDia(this)">Dom</button>
+          </div>
+        </div>
+        <div class="ejercicios-section">
+          <div class="ej-header-row">
+            <span>Ejercicio</span>
+            <span>Series</span>
+            <span>Reps</span>
+            <span>Peso kg</span>
+            <span></span>
+          </div>
+          <div id="ejercicios-lista"></div>
+          <button class="btn-add-ej" onclick="App.agregarEjercicio()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar ejercicio
+          </button>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:1.5rem;">
+          <button class="btn-primary" style="flex:1;" onclick="App.guardarRutina()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg>
+            Guardar Rutina
+          </button>
+          <button class="btn-ghost" onclick="App.cerrarModalBtn()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
